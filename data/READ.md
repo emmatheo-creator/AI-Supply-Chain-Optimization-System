@@ -1,4 +1,7 @@
-# Processed Data
+# Dataset Information
 
-This folder contains the cleaned and processed supply chain dataset used for data analysis, demand forecasting and inventory optimization.
+This project uses the DataCo Smart Supply Chain dataset.
 
+The dataset contains information about orders, products, sales, profit, shipping modes and delivery performance.
+
+Due to the large file size, the original dataset is not included in this repository.
