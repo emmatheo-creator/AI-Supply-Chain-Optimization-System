@@ -1,4 +1,3 @@
-
 # ============================================================
 # AI-Based Supply Chain Demand Forecasting, Inventory and Transportation Cost Optimization System
 # Academic Research Dashboard
@@ -25,6 +24,109 @@ st.set_page_config(
     page_icon="📦",
     layout="wide"
 )
+
+st.markdown("""
+<style>
+[data-testid="stMetricValue"] {
+    font-size: 1.7rem !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+.stApp {
+    background-color: #E8F3E9;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #DCEBDD;
+}
+
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Main title */
+h1 {
+    color: #102A43;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* Section headings */
+h2, h3 {
+    color: #173B57;
+    font-weight: 700;
+}
+
+/* KPI cards */
+[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #E1E8F0;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(16, 42, 67, 0.06);
+}
+
+/* KPI labels */
+[data-testid="stMetricLabel"] {
+    color: #627D98;
+    font-weight: 600;
+}
+
+/* KPI values */
+[data-testid="stMetricValue"] {
+    color: #087E8B;
+    font-weight: 750;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #EAF0F6;
+}
+
+/* Sidebar heading */
+[data-testid="stSidebar"] h2 {
+    color: #102A43;
+}
+
+/* Dataframes */
+[data-testid="stDataFrame"] {
+    border: 1px solid #E1E8F0;
+    border-radius: 10px;
+}
+
+/* Dividers */
+hr {
+    border-color: #D9E2EC;
+}
+
+/* Captions */
+.stCaption {
+    color: #627D98;
+}
+/* Sidebar background like Customer Churn */
+[data-testid="stSidebar"] {
+    background-color: #F8F9FA !important;
+    border-right: 1px solid #E1E8F0;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #263238 !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #263238 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
 
 st.title(
     "AI-Based Supply Chain Demand Forecasting, "
@@ -74,9 +176,38 @@ except FileNotFoundError:
     st.stop()
 
 
-# ============================================================
-# 4. SIDEBAR FILTERS
-# ============================================================
+# =====================================================
+# 4. SIDEBAR
+# =====================================================
+
+st.sidebar.title("📦 Supply Chain Analytics")
+
+st.sidebar.write(
+    "AI-Based Supply Chain Demand Forecasting, "
+    "Inventory and Transportation Cost Optimization"
+)
+
+st.sidebar.divider()
+
+page = st.sidebar.radio(
+    "Dashboard Sections",
+    [
+        "Supply Chain Overview",
+        "Demand Forecasting",
+        "Inventory Optimization",
+        "Transportation Performance Analysis",
+        "Cost Optimization",
+        "Research Findings & Conclusion"
+    ]
+)
+
+st.sidebar.divider()
+
+st.sidebar.info(
+    "Data Source: DataCo Smart Supply Chain Dataset"
+)
+
+st.sidebar.divider()
 
 st.sidebar.header("Research Filters")
 
@@ -101,22 +232,14 @@ selected_shipping = st.sidebar.selectbox(
 filtered_df = df.copy()
 
 if selected_market != "All":
-
     filtered_df = filtered_df[
         filtered_df["Market"] == selected_market
     ]
 
 if selected_shipping != "All":
-
     filtered_df = filtered_df[
         filtered_df["Shipping Mode"] == selected_shipping
     ]
-
-if filtered_df.empty:
-
-    st.warning("No records found for selected filters.")
-
-    st.stop()
 
 
 # ============================================================
@@ -174,6 +297,28 @@ fig_monthly = px.line(
     title="Monthly Product Demand"
 )
 
+fig_monthly.update_layout(
+    template="plotly_white",
+    paper_bgcolor="white",
+    plot_bgcolor="white",
+    font=dict(
+        family="Arial",
+        size=13,
+        color="#334155"
+    ),
+    title=dict(
+        text="Monthly Product Demand",
+        font=dict(size=20, color="#0F172A")
+    ),
+    margin=dict(l=30, r=30, t=60, b=40),
+    hovermode="x unified"
+)
+
+fig_monthly.update_traces(
+    line=dict(color="#087E8B", width=3),
+    marker=dict(size=7)
+)
+
 st.plotly_chart(
     fig_monthly,
     use_container_width=True,
@@ -192,7 +337,28 @@ fig_products = px.bar(
     x="Order Item Quantity",
     y="Product Name",
     orientation="h",
-    title="Top 10 Products by Demand"
+    text="Order Item Quantity",
+    title="Top 10 Products by Demand",
+    color_discrete_sequence=["#148A83"]
+)
+
+fig_products.update_traces(
+    texttemplate="%{text:,.0f}",
+    textposition="outside",
+    cliponaxis=False
+)
+
+fig_products.update_layout(
+    height=550,
+    plot_bgcolor="white",
+    paper_bgcolor="white",
+    font=dict(family="Arial", size=13, color="#334155"),
+    title=dict(font=dict(size=20, color="#1E293B")),
+    xaxis_title="Order Item Quantity",
+    yaxis_title="",
+    xaxis=dict(showgrid=True, gridcolor="#E5E7EB"),
+    yaxis=dict(automargin=True, categoryorder="total ascending"),
+    margin=dict(l=20, r=80, t=70, b=50)
 )
 
 st.plotly_chart(
@@ -417,7 +583,8 @@ fig_inventory = px.bar(
     x="Reorder_Point",
     y="Product Name",
     orientation="h",
-    title="Top 10 Products by Estimated Reorder Point"
+    title="Top 10 Products by Estimated Reorder Point",
+    color_discrete_sequence=["#148A83"]
 )
 
 st.plotly_chart(
@@ -434,21 +601,25 @@ st.dataframe(
 )
 
 # Classify inventory priority
-product_inventory["Priority"] = product_inventory[
-    "Reorder_Point"
-].apply(
-    lambda x: (
-        "High" if x >= 200
-        else "Medium" if x >= 100
-        else "Low"
-    )
+product_inventory["Priority"] = np.select(
+    [
+        product_inventory["Reorder_Point"] >= 200,
+        product_inventory["Reorder_Point"] >= 100
+    ],
+    [
+        "High",
+        "Medium"
+    ],
+    default="Low"
 )
 
 priority_counts = (
     product_inventory["Priority"]
     .value_counts()
+    .reindex(["Low", "High", "Medium"], fill_value=0)
     .reset_index()
 )
+
 
 priority_counts.columns = ["Priority", "Products"]
 
@@ -457,7 +628,13 @@ fig_priority = px.pie(
     names="Priority",
     values="Products",
     title="Inventory Priority Distribution",
-    hole=0.4
+    hole=0.4,
+    color="Priority",
+    color_discrete_map={
+        "Low": "#138A83",
+        "High": "#8CC9C3",
+        "Medium": "#F2B84B"
+    }
 )
 
 st.plotly_chart(
@@ -507,7 +684,8 @@ fig_transport = px.bar(
     title="Late Delivery Rate by Shipping Mode",
     labels={
         "Late_Delivery_Rate": "Late Delivery Rate (%)"
-    }
+    },
+    color_discrete_sequence=["#148A83"]
 )
 
 st.plotly_chart(
@@ -569,7 +747,8 @@ fig_freight = px.bar(
     transport_scenarios,
     x="Transport Mode",
     y="Total Cost",
-    title="Air vs Ocean Freight - Total Cost Comparison"
+    title="Air vs Ocean Freight - Total Cost Comparison",
+    color_discrete_sequence=["#148A83"]
 )
 
 st.plotly_chart(
@@ -583,7 +762,8 @@ fig_delivery = px.bar(
     transport_scenarios,
     x="Transport Mode",
     y="Delivery Days",
-    title="Air vs Ocean Freight - Delivery Time Comparison"
+    title="Air vs Ocean Freight - Delivery Time Comparison",
+    color_discrete_sequence=["#148A83"]
 )
 
 st.plotly_chart(
@@ -683,7 +863,8 @@ fig_market = px.bar(
     market_profit,
     x="Market",
     y="Total_Profit",
-    title="Total Profit by Market"
+    title="Total Profit by Market",
+    color_discrete_sequence=["#148A83"]
 )
 
 st.plotly_chart(
@@ -734,7 +915,8 @@ if not loss_products.empty:
         loss_products.head(10),
         x="Product Name",
         y="Total_Profit",
-        title="Products with Negative Total Profit"
+        title="Products with Negative Total Profit",
+        color_discrete_sequence=["#148A83"]
     )
 
     st.plotly_chart(
