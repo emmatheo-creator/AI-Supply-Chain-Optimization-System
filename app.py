@@ -129,7 +129,7 @@ hr {
 
 
 st.title(
-    "API-Based Supply Chain Demand Forecasting, "
+    "AI-Based Supply Chain Demand Forecasting, "
     "Inventory and Transportation Cost Optimization System"
 )
 
@@ -944,34 +944,32 @@ else:
 st.header("8. Research Findings and Recommendations")
 
 st.markdown("""
-### Demand Forecasting
+### Research Findings
 
-- ARIMA (1,1,1) was evaluated using a stable historical period.
-- The first 27 months were used for training and the last 6 months
-  for testing.
-- Demand recording patterns changed after September 2017.
-- Forecast estimates should therefore be interpreted cautiously.
+- The dataset contains 180,519 order records.
+- Total sales were 36.78 million.
+- Total profit was 3.97 million.
+- Some products had higher demand than others.
+- First Class and Second Class shipping had high late delivery rates.
+- The ARIMA model performed better than the other tested forecasting methods, with an MAE of 559.14 and RMSE of 673.94.
+- The inventory results provide estimated reorder points to help identify products that may need attention.
 
-### Inventory Optimization
+### Recommendations
 
-- Products with higher estimated reorder points require closer
-  inventory monitoring.
-- Safety stock uses an assumed 20% buffer.
-- Customer shipping duration is a proxy, not actual supplier lead time.
+1. The company should monitor products with high demand to avoid running out of stock.
+2. The company should review First Class and Second Class shipping because they have high late delivery rates.
+3. Demand forecasting should be improved by using more recent and reliable data.
+4. The company should review products that are making losses and find ways to reduce their costs.
+5. Inventory levels should be checked regularly to avoid having too much or too little stock.
+6. The company should compare transportation costs before choosing a shipping method.
 
-### Transportation Analysis
+### Conclusion
 
-- Shipping modes differ in delivery performance.
-- Late delivery rates can help identify modes requiring attention.
-- Air and Ocean freight costs are hypothetical scenario assumptions.
+This project helped me understand how data analysis can be used to improve supply chain operations. I used demand analysis, forecasting, inventory analysis and transportation analysis to identify areas that need improvement.
 
-### Cost Optimization
+The results show that better planning and regular monitoring can help the company manage its inventory, reduce delivery delays and control costs.
 
-- Monitor products with negative total profit.
-- Review pricing and operating costs.
-- Compare transportation cost with delivery time and service needs.
-- Use actual supplier, inventory and freight data in future work
-  to improve optimization accuracy.
+However, some results are estimates because the dataset does not contain actual supplier data and transportation costs.
 """)
 
 st.divider()
