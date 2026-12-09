@@ -20,7 +20,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error
 # ============================================================
 
 st.set_page_config(
-    page_title="AI Supply Chain Research Dashboard",
+    page_title="A Supply Chain Research Dashboard",
     page_icon="📦",
     layout="wide"
 )
